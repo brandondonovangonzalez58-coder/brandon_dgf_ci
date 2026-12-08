@@ -1,4 +1,4 @@
-name: Laravel CI Pipeline
+name: Laravel CI Pipeline Mejorado
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
         with:
           php-version: '8.4'
           extensions: mbstring, ctype, fileinfo, openssl, PDO, sqlite, pdo_sqlite, bcmath, tokenizer, xml
-          coverage: none
+          coverage: xdebug # Cambiado a xdebug para poder medir cobertura si lo deseas
 
       - name: 3. Copiar archivo de entorno
         run: php -r "file_exists('.env') || copy('.env.example', '.env');"
@@ -45,5 +45,10 @@ jobs:
           npm install
           npm run build
 
-      - name: 9. Ejecutar Pruebas
+      # --- NUEVOS PASOS PARA LA ACTIVIDAD 10 ---
+
+      - name: 9. Análisis Estático de Código (Laravel Pint)
+        run: ./vendor/bin/pint --test
+
+      - name: 10. Ejecutar Pruebas Automatizadas
         run: php artisan test
