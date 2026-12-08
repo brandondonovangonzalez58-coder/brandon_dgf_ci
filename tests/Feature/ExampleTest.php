@@ -13,6 +13,7 @@ class ExampleTest extends TestCase
     {
         $response = $this->get(route('home'));
 
-        $response->assertOk();
+        // Cambiamos assertOk() por un código 500 para forzar el fallo
+        $response->assertStatus(500); 
     }
 }
