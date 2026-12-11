@@ -1,4 +1,4 @@
-name: Laravel CI Pipeline Mejorado
+name: Laravel CI Pipeline y Liberación de Artefactos
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
         with:
           php-version: '8.4'
           extensions: mbstring, ctype, fileinfo, openssl, PDO, sqlite, pdo_sqlite, bcmath, tokenizer, xml
-          coverage: xdebug # Cambiado a xdebug para poder medir cobertura si lo deseas
+          coverage: xdebug
 
       - name: 3. Copiar archivo de entorno
         run: php -r "file_exists('.env') || copy('.env.example', '.env');"
@@ -45,10 +45,30 @@ jobs:
           npm install
           npm run build
 
-      # --- NUEVOS PASOS PARA LA ACTIVIDAD 10 ---
-
       - name: 9. Análisis Estático de Código (Laravel Pint)
         run: ./vendor/bin/pint --test
 
       - name: 10. Ejecutar Pruebas Automatizadas
         run: php artisan test
+
+      # --- NUEVOS PASOS PARA LA ACTIVIDAD 12 (LIBERACIÓN) ---
+      
+      - name: 11. Preparar dependencias para Producción (Sin Dev)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: 12. Generar artefacto de liberación (Tar.gz)
+        run: |
+          tar --exclude='.git' \
+              --exclude='.env' \
+              --exclude='node_modules' \
+              --exclude='storage/logs/*' \
+              --exclude='tests/*' \
+              --exclude='database/database.sqlite' \
+              -czf laravel-release.tar.gz .
+
+      - name: 13. Publicar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: laravel-release-${{ github.run_number }}
+          path: laravel-release.tar.gz
+          retention-days: 7
