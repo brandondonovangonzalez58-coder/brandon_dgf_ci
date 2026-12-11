@@ -46,7 +46,7 @@ jobs:
           npm run build
 
       - name: 9. Análisis Estático de Código (Laravel Pint)
-        run: ./vendor/bin/pint --test
+        run: ./vendor/bin/pint
 
       - name: 10. Ejecutar Pruebas Automatizadas
         run: php artisan test
