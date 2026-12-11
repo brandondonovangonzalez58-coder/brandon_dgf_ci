@@ -53,8 +53,8 @@ jobs:
 
       # --- NUEVOS PASOS PARA LA ACTIVIDAD 12 (LIBERACIÓN) ---
       
-     # - name: 11. Preparar dependencias para Producción (Sin Dev)
-      #  run: composer install --no-dev --optimize-autoloader --no-interaction
+      # - name: 11. Preparar dependencias para Producción (Sin Dev)
+      #   run: composer install --no-dev --optimize-autoloader --no-interaction
 
       - name: 12. Generar artefacto de liberación (Tar.gz)
         run: |
@@ -64,7 +64,9 @@ jobs:
               --exclude='storage/logs/*' \
               --exclude='tests/*' \
               --exclude='database/database.sqlite' \
-              -czf laravel-release.tar.gz .
+              --exclude='laravel-release.tar.gz' \
+              -czf /tmp/laravel-release.tar.gz .
+          mv /tmp/laravel-release.tar.gz .
 
       - name: 13. Publicar artefacto
         uses: actions/upload-artifact@v4
