@@ -53,8 +53,8 @@ jobs:
 
       # --- NUEVOS PASOS PARA LA ACTIVIDAD 12 (LIBERACIÓN) ---
       
-      - name: 11. Preparar dependencias para Producción (Sin Dev)
-        run: composer install --no-dev --optimize-autoloader --no-interaction
+     # - name: 11. Preparar dependencias para Producción (Sin Dev)
+      #  run: composer install --no-dev --optimize-autoloader --no-interaction
 
       - name: 12. Generar artefacto de liberación (Tar.gz)
         run: |
